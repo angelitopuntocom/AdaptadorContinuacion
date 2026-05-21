@@ -2,6 +2,7 @@ package com.example.adaptador
 
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -27,12 +28,16 @@ class MainActivity : AppCompatActivity() {
         binding.rvwNews.layoutManager =
             LinearLayoutManager(this)
         binding.rvwNews.adapter =
-            NoticiaAdapter(getNews())
+            NoticiaAdapter(getNews(), onNoticiaClicked =  { noticia -> Toast.makeText( this, "Click en ${noticia.title}", Toast.LENGTH_SHORT).show() })
 
     }
 
     fun getNews(): List<Noticia> {
-        val noticias = listOf(Noticia("Titulo 1 de noticia", "Descripcion 1 de noticia"))
+        val noticias = mutableListOf<Noticia>()
+
+        for(i in 1 ..50) {
+            noticias.add(Noticia("Titulo $i", "Descripción $i"))
+        }
 
         return noticias
     }
